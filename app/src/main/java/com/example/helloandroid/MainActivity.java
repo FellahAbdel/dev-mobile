@@ -1,5 +1,7 @@
 package com.example.helloandroid;
 import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.os.CountDownTimer;
@@ -10,15 +12,19 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
         TextView tv = findViewById(R.id.txt_hello);
-        new CountDownTimer(5000, 1000) { // 5 secondes, tick toutes les secondes
-            public void onTick(long millisUntilFinished) {
-                tv.setText("Décompte : " + (millisUntilFinished / 1000));
-            }
-            public void onFinish() {
-                tv.setText("Hello Aziz !");
-                finish(); // ferme l'activité
-            }
-        }.start();
+
+        String model = Build.MODEL;              // Modèle du téléphone
+        String brand = Build.BRAND;              // Marque
+        String device = Build.DEVICE;            // Nom technique
+        String arch = Build.SUPPORTED_ABIS[0];   // Architecture CPU principale
+
+        String info = "Marque : " + brand +
+                "\nModèle : " + model +
+                "\nDevice : " + device +
+                "\nArchitecture : " + arch;
+
+        tv.setText(info);
     }
 }
