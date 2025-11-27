@@ -6,11 +6,16 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.TextView;
 import android.os.CountDownTimer;
 
 
-public class MainActivity extends AppCompatActivity {
+// la classe va implémenter l'interface OnTouchListener :
+public class MainActivity extends AppCompatActivity implements View.OnTouchListener {
+    private int touchCount = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -18,23 +23,30 @@ public class MainActivity extends AppCompatActivity {
 
         TextView tv = findViewById(R.id.txt_hello);
 
-        String model = Build.MODEL;              // Modèle du téléphone
-        String brand = Build.BRAND;              // Marque
-        String device = Build.DEVICE;            // Nom technique
-        String arch = Build.SUPPORTED_ABIS[0];   // Architecture CPU principale
+        tv.setText("Touchez l'écran");
+        tv.setOnTouchListener(this);   // 🔗 liaison avec le toucher
+    }
 
-        String info = "Marque : " + brand +
-                "\nModèle : " + model +
-                "\nDevice : " + device +
-                "\nArchitecture : " + arch;
+    // on implémente la méthode onTouch() de l'interface OnTouchListener :
+    @Override
+    public boolean onTouch(View view, MotionEvent event) {
 
-        tv.setText(info);
+        if (event.getAction() == MotionEvent.ACTION_DOWN) {
 
-        Vibrator vb = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-        if (vb != null && vb.hasVibrator()) {
-            VibrationEffect effect =
-                    VibrationEffect.createOneShot(1000, VibrationEffect.DEFAULT_AMPLITUDE);
-            vb.vibrate(effect);
+            float posx = event.getX();
+            float posy = event.getY();
+
+            touchCount++;
+
+            TextView tv = (TextView) view;
+            tv.setText("X = " + posx + "\nY = " + posy + "\nTouches = " + touchCount);
+
+            // Fermer l'application après 10 touchers
+            if (touchCount >= 10) {
+                finish();
+            }
         }
+
+        return true;
     }
 }
