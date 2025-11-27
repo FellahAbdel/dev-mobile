@@ -1,8 +1,11 @@
 package com.example.helloandroid;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.widget.TextView;
 import android.os.CountDownTimer;
 
@@ -26,5 +29,12 @@ public class MainActivity extends AppCompatActivity {
                 "\nArchitecture : " + arch;
 
         tv.setText(info);
+
+        Vibrator vb = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+        if (vb != null && vb.hasVibrator()) {
+            VibrationEffect effect =
+                    VibrationEffect.createOneShot(1000, VibrationEffect.DEFAULT_AMPLITUDE);
+            vb.vibrate(effect);
+        }
     }
 }
